@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Introduction to REST APIs</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb', // Primary Blue
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            light: '#dcfce7',
+                            DEFAULT: '#10b981', // Success Green
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-gray-50">
+<!-- Slide Container -->
+<div class="w-[1280px] h-[720px] bg-white relative flex flex-col overflow-hidden shadow-2xl">
+<!-- Decorative Background Elements -->
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-50 rounded-bl-full opacity-60 -z-0"></div>
+<div class="absolute bottom-12 left-12 w-24 h-24 bg-accent-light rounded-full opacity-50 z-0"></div>
+<div class="absolute top-12 right-[40%] text-brand-100 opacity-40 transform rotate-12">
+<i class="fas fa-network-wired text-9xl"></i>
+</div>
+<!-- Top Header / Module Info -->
+<header class="flex justify-between items-center px-16 pt-12 z-10">
+<div class="flex items-center gap-3">
+<div class="w-3 h-12 bg-brand-600 rounded-full"></div>
+<p class="text-gray-500 font-semibold uppercase tracking-wider text-sm">Web Development 101</p>
+</div>
+<div class="bg-brand-50 text-brand-900 px-4 py-2 rounded-lg font-medium text-sm">
+                Module 1: Foundations
+            </div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex px-16 items-center z-10">
+<!-- Left Column: Title & Motivation -->
+<div class="w-1/2 pr-12 flex flex-col justify-center">
+<h1 class="font-display font-extrabold text-6xl text-gray-900 leading-tight mb-6">
+                    Introduction to <span class="text-brand-600">REST APIs</span>
+</h1>
+<p class="font-sans text-2xl text-gray-600 mb-8 leading-relaxed">
+                    How apps talk to each other.
+                </p>
+<!-- Motivation / Examples -->
+<div class="bg-white border-l-4 border-brand-500 pl-6 py-2 mb-8">
+<p class="text-gray-500 text-sm font-semibold uppercase mb-2">Think about apps you use every day:</p>
+<div class="flex gap-6 text-gray-700">
+<div class="flex items-center gap-2">
+<i class="fab fa-instagram text-pink-600 text-xl"></i>
+<span class="font-medium">Instagram</span>
+</div>
+<div class="flex items-center gap-2">
+<i class="fas fa-map-marked-alt text-green-600 text-xl"></i>
+<span class="font-medium">Google Maps</span>
+</div>
+<div class="flex items-center gap-2">
+<i class="fas fa-cloud-sun text-yellow-500 text-xl"></i>
+<span class="font-medium">Weather</span>
+</div>
+</div>
+</div>
+<div class="inline-block">
+<p class="bg-gray-900 text-white px-6 py-3 rounded-full inline-flex items-center gap-3 shadow-lg transform hover:scale-105 transition-transform duration-200">
+<i class="fas fa-lightbulb text-yellow-300"></i>
+<span>Goal: Understand the hidden language of the web</span>
+</p>
+</div>
+</div>
+<!-- Right Column: The Analogy Visualization -->
+<div class="w-1/2 pl-8">
+<div class="bg-white rounded-3xl shadow-xl p-8 border border-gray-100 relative">
+<div class="absolute -top-4 -right-4 bg-accent text-white w-16 h-16 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg">
+<i class="fas fa-utensils"></i>
+</div>
+<h3 class="font-display font-bold text-xl text-gray-800 mb-6 flex items-center gap-2">
+<i class="fas fa-info-circle text-brand-500"></i> The Restaurant Analogy
+                    </h3>
+<!-- Diagram Flow -->
+<div class="flex flex-col gap-6 relative">
+<!-- Step 1: You -->
+<div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+<div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+<i class="fas fa-user text-lg"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">You (The Client)</p>
+<p class="text-sm text-gray-500">Mobile App / Browser</p>
+</div>
+</div>
+<!-- Arrow Down -->
+<div class="absolute left-10 top-[70px] h-10 border-l-2 border-dashed border-gray-300 z-0"></div>
+<!-- Step 2: Waiter -->
+<div class="flex items-center gap-4 bg-brand-50 p-4 rounded-xl border-2 border-brand-200 shadow-sm z-10">
+<div class="w-12 h-12 bg-brand-600 rounded-full flex items-center justify-center text-white">
+<i class="fas fa-concierge-bell text-lg"></i>
+</div>
+<div class="flex-1">
+<p class="font-bold text-brand-900 text-lg">The Waiter (API)</p>
+<p class="text-sm text-brand-700">Takes order (Menu) &amp; brings food</p>
+</div>
+</div>
+<!-- Arrow Down -->
+<div class="absolute left-10 top-[170px] h-10 border-l-2 border-dashed border-gray-300 z-0"></div>
+<!-- Step 3: Kitchen -->
+<div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+<div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-600">
+<i class="fas fa-fire text-lg"></i>
+</div>
+<div>
+<p class="font-bold text-gray-800 text-lg">The Kitchen (Server/DB)</p>
+<p class="text-sm text-gray-500">Prepares the data</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="absolute bottom-0 w-full px-16 py-6 flex justify-between text-gray-400 text-sm font-medium">
+<p>1 / 20</p>
+<p>Introduction to REST APIs</p>
+</footer>
+</div>
+</body>
+</html>

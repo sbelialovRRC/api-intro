@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>How Do Developers Use APIs?</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        },
+                        postman: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        },
+                        terminal: {
+                            50: '#f3f4f6',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-gray-50">
+<!-- Slide Container -->
+<div class="w-[1280px] h-[720px] bg-white relative flex flex-col overflow-hidden shadow-2xl">
+<!-- Background Elements -->
+<div class="absolute top-0 right-0 w-[400px] h-full bg-brand-50/50 -z-0 clip-diagonal"></div>
+<!-- Header -->
+<header class="flex justify-between items-center px-16 pt-10 pb-6 z-10">
+<div class="flex items-center gap-3">
+<div class="w-3 h-10 bg-brand-600 rounded-full"></div>
+<h1 class="font-display font-bold text-3xl text-gray-900">How Do Developers Use APIs?</h1>
+</div>
+<div class="bg-white border border-gray-200 text-gray-500 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm">
+                Tools &amp; Testing
+            </div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex px-16 pb-12 gap-12 z-10 items-center">
+<!-- Left Column: Text Content -->
+<div class="w-5/12 flex flex-col justify-center space-y-6">
+<p class="text-gray-600 mb-2">Developers rely on specialized tools to send requests, inspect responses, and debug API behavior.</p>
+<!-- Tool 1: Browser -->
+<div class="bg-blue-50 border-l-4 border-brand-500 p-5 rounded-r-xl transition-transform hover:translate-x-1 duration-300">
+<h2 class="text-brand-900 font-bold text-lg mb-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-brand-200 flex items-center justify-center text-brand-600">
+<i class="fas fa-globe"></i>
+</div>
+                        The Browser
+                    </h2>
+<p class="text-gray-700 text-sm leading-relaxed pl-11">
+                        Great for simple <strong>GET</strong> requests. You type the URL in the address bar, and the browser shows the JSON data. Limited for POST/PUT.
+                    </p>
+</div>
+<!-- Tool 2: Postman -->
+<div class="bg-postman-50 border-l-4 border-postman-500 p-5 rounded-r-xl shadow-sm transition-transform hover:translate-x-1 duration-300">
+<h2 class="text-postman-600 font-bold text-lg mb-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-postman-100 flex items-center justify-center text-postman-500">
+<i class="fas fa-rocket"></i>
+</div>
+                        Postman / Insomnia
+                    </h2>
+<p class="text-gray-700 text-sm leading-relaxed pl-11">
+                        The industry standard. User-friendly interface (GUI) to manage all HTTP methods, save collections, and visualize responses clearly.
+                    </p>
+</div>
+<!-- Tool 3: cURL -->
+<div class="bg-gray-100 border-l-4 border-gray-700 p-5 rounded-r-xl transition-transform hover:translate-x-1 duration-300">
+<h2 class="text-gray-800 font-bold text-lg mb-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-gray-800">
+<i class="fas fa-terminal"></i>
+</div>
+                        cURL (Command Line)
+                    </h2>
+<p class="text-gray-700 text-sm leading-relaxed pl-11">
+                        Text-based tool for the terminal. Powerful for scripting and automation, but has a steeper learning curve.
+                    </p>
+</div>
+</div>
+<!-- Right Column: Visual Representations -->
+<div class="w-7/12 h-full flex flex-col justify-center pl-6 relative">
+<!-- Diagram Container -->
+<div class="relative w-full h-[540px] bg-white rounded-3xl border border-gray-100 shadow-xl p-8 flex flex-col items-center justify-center overflow-hidden bg-dot-pattern">
+<!-- Decorative Grid -->
+<div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#3b82f6 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- 1. Browser Representation -->
+<div class="w-[90%] bg-white rounded-lg shadow-lg border border-gray-200 mb-6 transform -rotate-1 hover:rotate-0 transition-transform duration-500 z-10">
+<div class="bg-gray-100 px-4 py-2 rounded-t-lg flex items-center gap-2 border-b border-gray-200">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-red-400"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+</div>
+<div class="flex-1 bg-white ml-4 rounded-md border border-gray-200 px-3 py-1 text-xs text-gray-600 font-mono flex items-center">
+<i class="fas fa-lock text-gray-400 mr-2"></i>
+                            https://api.shop.com/products
+                        </div>
+</div>
+<div class="p-4 font-mono text-xs text-gray-600">
+                        [ { "id": 1, "name": "Laptop"... } ]
+                    </div>
+</div>
+<!-- 2. Postman Representation (Hero) -->
+<div class="w-[95%] bg-white rounded-lg shadow-2xl border border-gray-200 mb-6 z-20 relative transform scale-105">
+<!-- Header -->
+<div class="h-10 bg-gray-50 rounded-t-lg border-b border-gray-200 flex items-center px-4 gap-4">
+<div class="text-postman-600 font-bold text-sm"><i class="fas fa-rocket mr-2"></i>Postman</div>
+<div class="flex-1"></div>
+<div class="text-xs text-gray-400">Workspace</div>
+</div>
+<!-- Main Area -->
+<div class="p-4 flex gap-4">
+<!-- Sidebar Mock -->
+<div class="w-1/4 space-y-2 hidden sm:block">
+<div class="h-2 w-3/4 bg-gray-200 rounded"></div>
+<div class="h-2 w-1/2 bg-gray-200 rounded"></div>
+<div class="h-2 w-2/3 bg-gray-200 rounded"></div>
+</div>
+<!-- Content -->
+<div class="flex-1">
+<div class="flex gap-2 mb-4">
+<div class="px-3 py-1 bg-gray-100 rounded text-xs font-bold text-gray-700 border border-gray-300">GET</div>
+<div class="flex-1 bg-gray-50 border border-gray-300 rounded px-2 py-1 text-xs font-mono text-gray-600 flex items-center">https://api.shop.com/users/1</div>
+<div class="px-4 py-1 bg-brand-600 text-white rounded text-xs font-bold shadow-sm">Send</div>
+</div>
+<!-- Response Area -->
+<div class="bg-gray-50 rounded border border-gray-200 p-3 h-24">
+<div class="flex justify-between text-[10px] text-gray-500 mb-2 border-b border-gray-200 pb-1">
+<span>Body</span>
+<span class="text-green-600">Status: 200 OK</span>
+</div>
+<div class="font-mono text-[10px] text-gray-700 leading-relaxed">
+<span class="text-purple-600">{</span><br/>
+<span class="pl-4">"id": <span class="text-blue-600">1</span>,</span><br/>
+<span class="pl-4">"name": <span class="text-green-600">"Alice"</span>,</span><br/>
+<span class="pl-4">"role": <span class="text-green-600">"admin"</span></span><br/>
+<span class="text-purple-600">}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Terminal Representation -->
+<div class="w-[90%] bg-terminal-900 rounded-lg shadow-xl border border-gray-700 transform rotate-1 hover:rotate-0 transition-transform duration-500 z-10">
+<div class="bg-terminal-800 px-4 py-2 rounded-t-lg flex items-center border-b border-gray-700">
+<div class="text-xs text-gray-400 font-mono">Terminal</div>
+</div>
+<div class="p-4 font-mono text-xs text-gray-300">
+<div class="flex gap-2 mb-2">
+<span class="text-green-500">➜</span>
+<span class="text-blue-400">~</span>
+<span>curl -X GET https://api.shop.com/users</span>
+</div>
+<div class="text-gray-400 pl-4">
+                        { "id": 1, "name": "Alice" ... }
+                    </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="absolute bottom-0 w-full px-16 py-6 flex justify-between text-gray-400 text-sm font-medium z-10">
+<p>15 / 20</p>
+<p>Testing Tools</p>
+</footer>
+</div>
+</body>
+</html>

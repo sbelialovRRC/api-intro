@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Is REST the Only Way?</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        },
+                        style: {
+                            rest: '#3b82f6',    // Blue
+                            graphql: '#e11d48', // Pink
+                            grpc: '#0d9488',    // Teal
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-gray-50">
+<!-- Slide Container -->
+<div class="w-[1280px] h-[720px] bg-white relative flex flex-col overflow-hidden shadow-2xl">
+<!-- Decorative Background Elements -->
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-50 rounded-bl-full opacity-60 -z-0"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-gray-50 rounded-tr-full -z-0"></div>
+<!-- Header -->
+<header class="flex justify-between items-center px-16 pt-10 pb-6 z-10">
+<div class="flex items-center gap-3">
+<div class="w-3 h-10 bg-brand-600 rounded-full"></div>
+<h1 class="font-display font-bold text-3xl text-gray-900">Is REST the Only Way?</h1>
+</div>
+<div class="bg-white border border-gray-200 text-gray-500 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm flex items-center gap-2">
+<i class="fas fa-layer-group text-brand-500"></i>
+                Architecture Comparison
+            </div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex px-16 pb-12 gap-10 z-10">
+<!-- Left Column: The Table (Main Focus) -->
+<div class="w-8/12 flex flex-col justify-center h-full">
+<div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+<!-- Table Header -->
+<div class="bg-gray-100 px-8 py-4 grid grid-cols-12 gap-4 border-b border-gray-200">
+<div class="col-span-2 text-xs font-bold text-gray-500 uppercase tracking-wider">Style</div>
+<div class="col-span-4 text-xs font-bold text-gray-500 uppercase tracking-wider">What it is</div>
+<div class="col-span-6 text-xs font-bold text-gray-500 uppercase tracking-wider">Typical Use Case</div>
+</div>
+<!-- Table Body -->
+<div class="divide-y divide-gray-100">
+<!-- Row 1: REST -->
+<div class="px-8 py-6 grid grid-cols-12 gap-4 items-center hover:bg-blue-50/30 transition-colors">
+<div class="col-span-2">
+<span class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm border border-blue-200 block text-center w-24">REST</span>
+</div>
+<div class="col-span-4 flex flex-col gap-1 text-gray-700">
+<div class="flex items-center gap-2 font-medium">
+<i class="fas fa-globe text-blue-500 w-5"></i>
+                                    HTTP + Resources
+                                </div>
+<span class="text-xs text-gray-500">Standard web architecture</span>
+</div>
+<div class="col-span-6 text-sm text-gray-600 leading-snug">
+<p><strong>Most public APIs.</strong> Web &amp; mobile apps where simplicity and caching matter.</p>
+</div>
+</div>
+<!-- Row 2: GraphQL -->
+<div class="px-8 py-6 grid grid-cols-12 gap-4 items-center hover:bg-pink-50/30 transition-colors">
+<div class="col-span-2">
+<span class="bg-pink-100 text-pink-700 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm border border-pink-200 block text-center w-24">GraphQL</span>
+</div>
+<div class="col-span-4 flex flex-col gap-1 text-gray-700">
+<div class="flex items-center gap-2 font-medium">
+<i class="fas fa-project-diagram text-pink-500 w-5"></i>
+                                    Query Language
+                                </div>
+<span class="text-xs text-gray-500">Ask for exactly what you need</span>
+</div>
+<div class="col-span-6 text-sm text-gray-600 leading-snug">
+<p><strong>Flexible data fetching.</strong> Complex frontends (like Facebook) to avoid over-fetching data.</p>
+</div>
+</div>
+<!-- Row 3: gRPC -->
+<div class="px-8 py-6 grid grid-cols-12 gap-4 items-center hover:bg-teal-50/30 transition-colors">
+<div class="col-span-2">
+<span class="bg-teal-100 text-teal-700 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm border border-teal-200 block text-center w-24">gRPC</span>
+</div>
+<div class="col-span-4 flex flex-col gap-1 text-gray-700">
+<div class="flex items-center gap-2 font-medium">
+<i class="fas fa-bolt text-teal-600 w-5"></i>
+                                    Binary RPC
+                                </div>
+<span class="text-xs text-gray-500">High performance</span>
+</div>
+<div class="col-span-6 text-sm text-gray-600 leading-snug">
+<p><strong>Microservices.</strong> Internal backend-to-backend communication where speed is critical.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Context/Sidebar -->
+<div class="w-4/12 flex flex-col justify-center gap-6">
+<!-- Concept Card -->
+<div class="bg-brand-900 text-white rounded-2xl p-8 shadow-xl relative overflow-hidden">
+<!-- Decorative Circle -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-700 rounded-full opacity-50"></div>
+<h3 class="font-display font-bold text-xl mb-4 flex items-center gap-2">
+<i class="fas fa-balance-scale text-brand-500"></i>
+                        Choosing a Style
+                    </h3>
+<p class="text-brand-100 text-sm mb-6 leading-relaxed">
+                        While REST is the king of the web, newer styles solve specific problems like efficiency (gRPC) or flexibility (GraphQL).
+                    </p>
+<div class="flex flex-col gap-3">
+<div class="bg-white/10 p-3 rounded-lg backdrop-blur-sm border border-white/10 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-blue-400"></div>
+<p class="text-xs text-white"><strong>REST:</strong> Best default for 90% of apps</p>
+</div>
+<div class="bg-white/10 p-3 rounded-lg backdrop-blur-sm border border-white/10 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-pink-400"></div>
+<p class="text-xs text-white"><strong>GraphQL:</strong> Best for complex data graphs</p>
+</div>
+<div class="bg-white/10 p-3 rounded-lg backdrop-blur-sm border border-white/10 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-teal-400"></div>
+<p class="text-xs text-white"><strong>gRPC:</strong> Best for raw speed</p>
+</div>
+</div>
+</div>
+<!-- Tip Card -->
+<div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-xl shadow-sm">
+<p class="text-yellow-800 text-sm font-medium">
+<i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+<strong>Note:</strong> Don't worry about GraphQL or gRPC yet. Master REST first—it's the foundation of the web.
+                    </p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="absolute bottom-0 w-full px-16 py-6 flex justify-between text-gray-400 text-sm font-medium z-10">
+<p>18 / 20</p>
+<p>Beyond REST</p>
+</footer>
+</div>
+</body>
+</html>

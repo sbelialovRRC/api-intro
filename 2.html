@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Why Do We Need APIs?</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        },
+                        danger: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                        },
+                        success: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-gray-50">
+<!-- Slide Container -->
+<div class="w-[1280px] h-[720px] bg-white relative flex flex-col overflow-hidden shadow-2xl">
+<!-- Background Elements -->
+<div class="absolute top-0 right-0 w-[400px] h-full bg-brand-50/50 -z-0 clip-diagonal"></div>
+<!-- Header -->
+<header class="flex justify-between items-center px-16 pt-10 pb-6 z-10">
+<div class="flex items-center gap-3">
+<div class="w-3 h-10 bg-brand-600 rounded-full"></div>
+<h1 class="font-display font-bold text-3xl text-gray-900">Why Do We Need APIs?</h1>
+</div>
+<div class="bg-white border border-gray-200 text-gray-500 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm">
+                The Problem &amp; Solution
+            </div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex px-16 pb-12 gap-12 z-10 items-center">
+<!-- Left Column: Text Content -->
+<div class="w-5/12 flex flex-col justify-center space-y-8">
+<!-- The Problem Section -->
+<div class="bg-danger-50 border-l-4 border-danger-500 p-6 rounded-r-xl">
+<h2 class="text-danger-600 font-bold text-xl mb-3 flex items-center gap-2">
+<i class="fas fa-times-circle"></i> Without APIs
+                    </h2>
+<div class="space-y-3">
+<p class="text-gray-700 flex items-start gap-3">
+<span class="text-danger-500 mt-1"><i class="fas fa-ban"></i></span>
+<span><strong>Direct DB Access:</strong> Apps connect straight to the database. Dangerous!</span>
+</p>
+<p class="text-gray-700 flex items-start gap-3">
+<span class="text-danger-500 mt-1"><i class="fas fa-link"></i></span>
+<span><strong>Tight Coupling:</strong> Changing the database breaks the app instantly.</span>
+</p>
+</div>
+</div>
+<!-- The Solution Section -->
+<div class="bg-success-50 border-l-4 border-success-500 p-6 rounded-r-xl shadow-sm">
+<h2 class="text-success-600 font-bold text-xl mb-3 flex items-center gap-2">
+<i class="fas fa-check-circle"></i> With APIs
+                    </h2>
+<div class="space-y-3">
+<p class="text-gray-700 flex items-start gap-3">
+<span class="text-success-600 mt-1"><i class="fas fa-shield-alt"></i></span>
+<span><strong>Security &amp; Control:</strong> API acts as a gatekeeper (Authentication).</span>
+</p>
+<p class="text-gray-700 flex items-start gap-3">
+<span class="text-success-600 mt-1"><i class="fas fa-layer-group"></i></span>
+<span><strong>Separation:</strong> Frontend and Backend can evolve independently.</span>
+</p>
+<p class="text-gray-700 flex items-start gap-3">
+<span class="text-success-600 mt-1"><i class="fas fa-recycle"></i></span>
+<span><strong>Reusability:</strong> Web, Mobile, and Partners use the same data source.</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Diagram -->
+<div class="w-7/12 h-full flex flex-col justify-center pl-6">
+<!-- Diagram Container -->
+<div class="relative w-full h-[500px] bg-white rounded-3xl border border-gray-100 shadow-xl p-8 flex flex-col justify-between overflow-hidden">
+<!-- Background Grid Pattern -->
+<div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#3b82f6 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- Visual 1: Bad Way -->
+<div class="relative flex-1 flex items-center justify-center border-b border-gray-100 pb-4">
+<div class="absolute top-2 left-4 bg-danger-100 text-danger-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">The Bad Way</div>
+<!-- Components -->
+<div class="flex items-center gap-8 w-full justify-center">
+<!-- Browser -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center text-3xl text-gray-600 border border-gray-300 shadow-sm">
+<i class="fas fa-laptop"></i>
+</div>
+<p class="text-sm font-semibold text-gray-500">Browser</p>
+</div>
+<!-- Arrow Line -->
+<div class="flex-1 h-1 bg-danger-200 relative mx-4">
+<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white rounded-full p-1 z-10">
+<i class="fas fa-times text-danger-500 text-xl"></i>
+</div>
+<div class="absolute right-0 -top-1.5 w-3 h-3 border-t-4 border-r-4 border-danger-200 transform rotate-45"></div>
+</div>
+<!-- Database -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center text-3xl text-gray-600 border border-gray-300 shadow-sm">
+<i class="fas fa-database"></i>
+</div>
+<p class="text-sm font-semibold text-gray-500">Database</p>
+</div>
+</div>
+</div>
+<!-- Visual 2: Good Way -->
+<div class="relative flex-[1.5] flex items-center justify-center pt-4 bg-brand-50/30 -mx-8 px-8 mt-4 rounded-b-2xl">
+<div class="absolute top-4 left-4 bg-success-100 text-success-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">The REST API Way</div>
+<!-- Components -->
+<div class="flex items-center gap-4 w-full justify-center">
+<!-- Browser -->
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center text-3xl text-brand-600 border border-brand-200 shadow-md">
+<i class="fas fa-laptop-code"></i>
+</div>
+<p class="text-sm font-semibold text-brand-700">Client</p>
+</div>
+<!-- Arrow 1 -->
+<div class="w-20 h-1 bg-brand-300 relative">
+<div class="absolute right-0 -top-1.5 w-3 h-3 border-t-4 border-r-4 border-brand-300 transform rotate-45"></div>
+</div>
+<!-- API (The Hero) -->
+<div class="flex flex-col items-center gap-2 z-10 transform scale-110">
+<div class="w-24 h-24 bg-brand-600 rounded-2xl flex items-center justify-center text-4xl text-white shadow-lg relative">
+<i class="fas fa-server"></i>
+<div class="absolute -top-3 -right-3 bg-yellow-400 text-yellow-900 w-8 h-8 rounded-full flex items-center justify-center text-sm shadow border-2 border-white">
+<i class="fas fa-lock"></i>
+</div>
+</div>
+<div class="bg-brand-100 text-brand-800 px-3 py-1 rounded-md text-xs font-bold mt-1">REST API</div>
+</div>
+<!-- Arrow 2 -->
+<div class="w-20 h-1 bg-brand-300 relative">
+<div class="absolute right-0 -top-1.5 w-3 h-3 border-t-4 border-r-4 border-brand-300 transform rotate-45"></div>
+</div>
+<!-- Database -->
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center text-3xl text-gray-600 border border-gray-300 shadow-md">
+<i class="fas fa-database"></i>
+</div>
+<p class="text-sm font-semibold text-gray-500">Database</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="absolute bottom-0 w-full px-16 py-6 flex justify-between text-gray-400 text-sm font-medium z-10">
+<p>2 / 20</p>
+<p>Why Do We Need APIs?</p>
+</footer>
+</div>
+</body>
+</html>

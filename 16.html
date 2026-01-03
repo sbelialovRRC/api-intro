@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Demo</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            light: '#dcfce7',
+                            DEFAULT: '#10b981',
+                            dark: '#059669',
+                        },
+                        code: {
+                            bg: '#1e293b', // Slate 800
+                            key: '#60a5fa', // Blue 400
+                            string: '#a3e635', // Lime 400
+                            number: '#f472b6', // Pink 400
+                            punct: '#94a3b8', // Slate 400
+                            bool: '#c084fc',  // Purple 400
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-gray-50">
+<!-- Slide Container -->
+<div class="w-[1280px] h-[720px] bg-white relative flex flex-col overflow-hidden shadow-2xl">
+<!-- Decorative Background -->
+<div class="absolute top-0 right-0 w-1/3 h-full bg-brand-50 -z-0"></div>
+<div class="absolute bottom-[-50px] left-[-50px] w-64 h-64 border-[20px] border-brand-50 rounded-full opacity-50 -z-0"></div>
+<!-- Header -->
+<header class="flex justify-between items-center px-16 pt-10 pb-6 z-10">
+<div class="flex items-center gap-3">
+<div class="w-3 h-10 bg-brand-600 rounded-full"></div>
+<h1 class="font-display font-bold text-3xl text-gray-900">Live Demo</h1>
+</div>
+<div class="bg-white border border-gray-200 text-gray-500 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm">
+                Hands-on Practice
+            </div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex px-16 pb-12 gap-12 z-10 items-center justify-center">
+<!-- Left Side: Explanation -->
+<div class="w-5/12 flex flex-col justify-center space-y-6">
+<div>
+<h2 class="font-display font-bold text-2xl text-gray-800 mb-3">Test with a Real API</h2>
+<p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        We'll use <span class="font-bold text-brand-600">JSONPlaceholder</span>, a free online REST API perfect for testing and prototyping without setting up a backend.
+                    </p>
+</div>
+<!-- Scenario Cards -->
+<div class="space-y-4">
+<!-- Scenario 1 -->
+<div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 hover:border-brand-300 transition-colors">
+<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0 mt-1">
+<i class="fas fa-search"></i>
+</div>
+<div>
+<h3 class="font-bold text-gray-800 flex items-center gap-2">
+                                GET <span class="text-xs font-mono bg-gray-100 px-1.5 py-0.5 rounded text-gray-500">/users</span>
+</h3>
+<p class="text-sm text-gray-500 mt-1">Retrieve a list of dummy users from the server. This is a "Safe" read operation.</p>
+</div>
+</div>
+<!-- Scenario 2 -->
+<div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 hover:border-brand-300 transition-colors">
+<div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 mt-1">
+<i class="fas fa-paper-plane"></i>
+</div>
+<div>
+<h3 class="font-bold text-gray-800 flex items-center gap-2">
+                                POST <span class="text-xs font-mono bg-gray-100 px-1.5 py-0.5 rounded text-gray-500">/users</span>
+</h3>
+<p class="text-sm text-gray-500 mt-1">Send a new user object to create a resource. Returns the ID of the new item.</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-100">
+<p class="text-sm text-gray-400 italic">
+<i class="fas fa-lightbulb text-yellow-400 mr-2"></i> Try these URLs in your browser or Postman!
+                        </p>
+</div>
+</div>
+</div>
+<!-- Right Side: The Code Visualization -->
+<div class="w-7/12 flex flex-col gap-5">
+<!-- 1. The GET Request Block -->
+<div class="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden">
+<!-- Fake Browser Toolbar -->
+<div class="bg-gray-100 px-4 py-1.5 border-b border-gray-200 flex items-center gap-2">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+</div>
+<div class="ml-2 flex-1 bg-white border border-gray-300 rounded flex items-center px-2 py-0.5 h-7">
+<span class="text-gray-400 mr-2"><i class="fas fa-lock text-[10px]"></i></span>
+<span class="font-mono text-xs text-gray-500 truncate">https://jsonplaceholder.typicode.com/users</span>
+</div>
+</div>
+<!-- Request Line -->
+<div class="px-5 py-3 bg-white border-b border-gray-100 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="bg-blue-500 text-white px-2 py-0.5 rounded font-bold text-xs tracking-wide">GET</span>
+<span class="font-mono text-sm text-gray-700">/users</span>
+</div>
+<span class="text-accent text-xs font-bold flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-accent"></div> 200 OK
+                        </span>
+</div>
+<!-- Mini Response -->
+<div class="bg-code-bg p-4 font-mono text-xs text-white leading-relaxed overflow-hidden">
+<p>
+<span class="text-code-punct">[</span>
+<span class="text-code-punct">{</span>
+<span class="text-code-key">"id"</span><span class="text-code-punct">:</span> <span class="text-code-number">1</span><span class="text-code-punct">,</span>
+<span class="text-code-key">"name"</span><span class="text-code-punct">:</span> <span class="text-code-string">"Leanne Graham"</span>
+<span class="text-code-punct">}</span><span class="text-code-punct">,</span>
+<span class="text-gray-500">...</span>
+<span class="text-code-punct">]</span>
+</p>
+</div>
+</div>
+<!-- 2. The POST Request Block -->
+<div class="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden relative">
+<!-- Fake Browser Toolbar -->
+<div class="bg-gray-100 px-4 py-1.5 border-b border-gray-200 flex items-center gap-2">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+</div>
+<div class="ml-2 flex-1 bg-white border border-gray-300 rounded flex items-center px-2 py-0.5 h-7">
+<span class="text-gray-400 mr-2"><i class="fas fa-lock text-[10px]"></i></span>
+<span class="font-mono text-xs text-gray-500 truncate">https://jsonplaceholder.typicode.com/users</span>
+</div>
+</div>
+<!-- Request Line -->
+<div class="px-5 py-3 bg-white border-b border-gray-100 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="bg-emerald-500 text-white px-2 py-0.5 rounded font-bold text-xs tracking-wide">POST</span>
+<span class="font-mono text-sm text-gray-700">/users</span>
+</div>
+<span class="text-emerald-600 text-xs font-bold flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded-full">
+<i class="fas fa-check-circle"></i> 201 Created
+                        </span>
+</div>
+<!-- Request Body (What we send) -->
+<div class="bg-code-bg p-4 font-mono text-xs text-white leading-relaxed">
+<div class="mb-1 text-gray-500 text-[10px] uppercase tracking-wider font-bold border-b border-gray-700 pb-1 mb-2">Request Body</div>
+<p>
+<span class="text-code-punct">{</span><br/>
+                              <span class="text-code-key">"name"</span><span class="text-code-punct">:</span> <span class="text-code-string">"Alice"</span><span class="text-code-punct">,</span><br/>
+                              <span class="text-code-key">"email"</span><span class="text-code-punct">:</span> <span class="text-code-string">"alice@example.com"</span><br/>
+<span class="text-code-punct">}</span>
+</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="absolute bottom-0 w-full px-16 py-6 flex justify-between text-gray-400 text-sm font-medium z-10">
+<p>16 / 20</p>
+<p>REST API for Students</p>
+</footer>
+</div>
+</body>
+</html>
