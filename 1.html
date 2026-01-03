@@ -48,6 +48,16 @@
             height: 56.25vw; /* 16:9 aspect ratio */
             max-height: 100vh;
             max-width: 177.78vh; /* 16:9 aspect ratio */
+            cursor: pointer;
+        }
+        .animate-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .animate-item.show {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -81,7 +91,7 @@
                     How apps talk to each other.
                 </p>
 <!-- Motivation / Examples -->
-<div class="bg-white border-l-4 border-brand-500 pl-6 py-2 mb-8">
+<div class="bg-white border-l-4 border-brand-500 pl-6 py-2 mb-8 animate-item" data-step="1">
 <p class="text-gray-500 text-sm font-semibold uppercase mb-2">Think about apps you use every day:</p>
 <div class="flex gap-6 text-gray-700">
 <div class="flex items-center gap-2">
@@ -98,7 +108,7 @@
 </div>
 </div>
 </div>
-<div class="inline-block">
+<div class="inline-block animate-item" data-step="1">
 <p class="bg-gray-900 text-white px-6 py-3 rounded-full inline-flex items-center gap-3 shadow-lg transform hover:scale-105 transition-transform duration-200">
 <i class="fas fa-lightbulb text-yellow-300"></i>
 <span>Goal: Understand the hidden language of the web</span>
@@ -106,7 +116,7 @@
 </div>
 </div>
 <!-- Right Column: The Analogy Visualization -->
-<div class="w-1/2 pl-8">
+<div class="w-1/2 pl-8 animate-item" data-step="2">
 <div class="bg-white rounded-3xl shadow-xl p-8 border border-gray-100 relative">
 <div class="absolute -top-4 -right-4 bg-accent text-white w-16 h-16 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg">
 <i class="fas fa-utensils"></i>
@@ -117,7 +127,7 @@
 <!-- Diagram Flow -->
 <div class="flex flex-col gap-6 relative">
 <!-- Step 1: You -->
-<div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+<div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200 animate-item" data-step="3">
 <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
 <i class="fas fa-user text-lg"></i>
 </div>
@@ -127,9 +137,9 @@
 </div>
 </div>
 <!-- Arrow Down -->
-<div class="absolute left-10 top-[70px] h-10 border-l-2 border-dashed border-gray-300 z-0"></div>
+<div class="absolute left-10 top-[70px] h-10 border-l-2 border-dashed border-gray-300 z-0 animate-item" data-step="3"></div>
 <!-- Step 2: Waiter -->
-<div class="flex items-center gap-4 bg-brand-50 p-4 rounded-xl border-2 border-brand-200 shadow-sm z-10">
+<div class="flex items-center gap-4 bg-brand-50 p-4 rounded-xl border-2 border-brand-200 shadow-sm z-10 animate-item" data-step="4">
 <div class="w-12 h-12 bg-brand-600 rounded-full flex items-center justify-center text-white">
 <i class="fas fa-concierge-bell text-lg"></i>
 </div>
@@ -139,9 +149,9 @@
 </div>
 </div>
 <!-- Arrow Down -->
-<div class="absolute left-10 top-[170px] h-10 border-l-2 border-dashed border-gray-300 z-0"></div>
+<div class="absolute left-10 top-[170px] h-10 border-l-2 border-dashed border-gray-300 z-0 animate-item" data-step="4"></div>
 <!-- Step 3: Kitchen -->
-<div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+<div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200 animate-item" data-step="5">
 <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-600">
 <i class="fas fa-fire text-lg"></i>
 </div>
@@ -166,5 +176,24 @@ Next <i class="fas fa-arrow-right"></i>
 <p>Introduction to REST APIs</p>
 </footer>
 </div>
+<script>
+    let currentStep = 0;
+    const maxSteps = 5;
+    
+    document.querySelector('.slide-container').addEventListener('click', function(e) {
+        // Don't trigger if clicking on navigation buttons
+        if (e.target.closest('a[href]')) {
+            return;
+        }
+        
+        if (currentStep < maxSteps) {
+            currentStep++;
+            const items = document.querySelectorAll(`[data-step="${currentStep}"]`);
+            items.forEach(item => {
+                item.classList.add('show');
+            });
+        }
+    });
+</script>
 </body>
 </html>
