@@ -57,6 +57,16 @@
             height: 56.25vw; /* 16:9 aspect ratio */
             max-height: 100vh;
             max-width: 177.78vh; /* 16:9 aspect ratio */
+            cursor: pointer;
+        }
+        .animate-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .animate-item.show {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -88,7 +98,7 @@
 </div>
 <!-- Explanation Cards -->
 <div class="space-y-4">
-<div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100">
+<div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 animate-item" data-step="1">
 <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 shrink-0">
 <i class="fas fa-link"></i>
 </div>
@@ -97,7 +107,7 @@
 <p class="text-sm text-gray-500">Like a website address, but for data. <br/><span class="font-mono text-xs bg-gray-100 px-1 rounded">/products</span> tells the server what we want.</p>
 </div>
 </div>
-<div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100">
+<div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 animate-item" data-step="2">
 <div class="w-10 h-10 rounded-full bg-accent-light flex items-center justify-center text-accent-dark shrink-0">
 <i class="fas fa-code"></i>
 </div>
@@ -111,7 +121,7 @@
 <!-- Right Side: The Code Visualization -->
 <div class="w-7/12 flex flex-col gap-6">
 <!-- 1. The Request Block -->
-<div class="relative">
+<div class="relative animate-item" data-step="3">
 <div class="absolute -left-4 top-1/2 transform -translate-x-full -translate-y-1/2 pr-4 hidden lg:block">
 <span class="text-sm font-bold text-gray-400 uppercase tracking-widest rotate-180" style="writing-mode: vertical-rl;">Request</span>
 </div>
@@ -142,7 +152,7 @@
 </div>
 </div>
 <!-- 2. The Response Block -->
-<div class="relative mt-2">
+<div class="relative mt-2 animate-item" data-step="4">
 <div class="absolute -left-4 top-1/2 transform -translate-x-full -translate-y-1/2 pr-4 hidden lg:block">
 <span class="text-sm font-bold text-gray-400 uppercase tracking-widest rotate-180" style="writing-mode: vertical-rl;">Response</span>
 </div>
@@ -192,5 +202,16 @@ Next <i class="fas fa-arrow-right"></i>
 <p>REST API Example</p>
 </footer>
 </div>
-</body>
-</html>
+<script>
+    let currentStep = 0;
+    const maxSteps = 4;
+
+    document.querySelector('.slide-container').addEventListener('click', function(e) {
+        if (e.target.closest('a[href]')) return;
+        if (currentStep < maxSteps) {
+            currentStep++;
+            const items = document.querySelectorAll(`[data-step="${currentStep}"]`);
+            items.forEach(item => item.classList.add('show'));
+        }
+    });
+</script>
