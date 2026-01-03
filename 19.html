@@ -37,10 +37,24 @@
             }
         }
     </script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .slide-container {
+            width: 100vw;
+            height: 56.25vw; /* 16:9 aspect ratio */
+            max-height: 100vh;
+            max-width: 177.78vh; /* 16:9 aspect ratio */
+        }
+    </style>
 </head>
 <body class="m-0 p-0 overflow-hidden bg-gray-50">
 <!-- Slide Container -->
-<div class="w-[1280px] h-[720px] bg-white relative flex flex-col overflow-hidden shadow-2xl">
+<div class="slide-container bg-white relative flex flex-col overflow-hidden shadow-2xl">
 <!-- Decorative Background -->
 <div class="absolute top-0 right-0 w-[600px] h-full bg-success-50 -z-0 clip-diagonal-reverse"></div>
 <div class="absolute bottom-10 left-10 w-32 h-32 bg-brand-50 rounded-full opacity-60 -z-0"></div>
@@ -137,8 +151,12 @@
 </div>
 </div>
 </div>
-</main>
-<!-- Footer -->
+</main><!-- Navigation -->
+<div class="absolute bottom-20 w-full px-16 flex justify-start gap-4">
+<a href="18.html" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2">
+<i class="fas fa-arrow-left"></i> Previous
+</a>
+</div><!-- Footer -->
 <footer class="absolute bottom-0 w-full px-16 py-6 flex justify-between text-gray-400 text-sm font-medium z-10">
 <p>19 / 20</p>
 <p>Summary</p>
