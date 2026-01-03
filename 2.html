@@ -56,6 +56,16 @@
             height: 56.25vw; /* 16:9 aspect ratio */
             max-height: 100vh;
             max-width: 177.78vh; /* 16:9 aspect ratio */
+            cursor: pointer;
+        }
+        .animate-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .animate-item.show {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -79,7 +89,7 @@
 <!-- Left Column: Text Content -->
 <div class="w-5/12 flex flex-col justify-center space-y-8">
 <!-- The Problem Section -->
-<div class="bg-danger-50 border-l-4 border-danger-500 p-6 rounded-r-xl">
+<div class="bg-danger-50 border-l-4 border-danger-500 p-6 rounded-r-xl animate-item" data-step="1">
 <h2 class="text-danger-600 font-bold text-xl mb-3 flex items-center gap-2">
 <i class="fas fa-times-circle"></i> Without APIs
                     </h2>
@@ -95,7 +105,7 @@
 </div>
 </div>
 <!-- The Solution Section -->
-<div class="bg-success-50 border-l-4 border-success-500 p-6 rounded-r-xl shadow-sm">
+<div class="bg-success-50 border-l-4 border-success-500 p-6 rounded-r-xl shadow-sm animate-item" data-step="2">
 <h2 class="text-success-600 font-bold text-xl mb-3 flex items-center gap-2">
 <i class="fas fa-check-circle"></i> With APIs
                     </h2>
@@ -122,7 +132,7 @@
 <!-- Background Grid Pattern -->
 <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#3b82f6 1px, transparent 1px); background-size: 20px 20px;"></div>
 <!-- Visual 1: Bad Way -->
-<div class="relative flex-1 flex items-center justify-center border-b border-gray-100 pb-4">
+<div class="relative flex-1 flex items-center justify-center border-b border-gray-100 pb-4 animate-item" data-step="3">
 <div class="absolute top-2 left-4 bg-danger-100 text-danger-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">The Bad Way</div>
 <!-- Components -->
 <div class="flex items-center gap-8 w-full justify-center">
@@ -150,7 +160,7 @@
 </div>
 </div>
 <!-- Visual 2: Good Way -->
-<div class="relative flex-[1.5] flex items-center justify-center pt-4 bg-brand-50/30 -mx-8 px-8 mt-4 rounded-b-2xl">
+<div class="relative flex-[1.5] flex items-center justify-center pt-4 bg-brand-50/30 -mx-8 px-8 mt-4 rounded-b-2xl animate-item" data-step="4">
 <div class="absolute top-4 left-4 bg-success-100 text-success-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">The REST API Way</div>
 <!-- Components -->
 <div class="flex items-center gap-4 w-full justify-center">
@@ -206,5 +216,24 @@ Next <i class="fas fa-arrow-right"></i>
 <p>Why Do We Need APIs?</p>
 </footer>
 </div>
+<script>
+    let currentStep = 0;
+    const maxSteps = 4;
+    
+    document.querySelector('.slide-container').addEventListener('click', function(e) {
+        // Don't trigger if clicking on navigation buttons
+        if (e.target.closest('a[href]')) {
+            return;
+        }
+        
+        if (currentStep < maxSteps) {
+            currentStep++;
+            const items = document.querySelectorAll(`[data-step="${currentStep}"]`);
+            items.forEach(item => {
+                item.classList.add('show');
+            });
+        }
+    });
+</script>
 </body>
 </html>
