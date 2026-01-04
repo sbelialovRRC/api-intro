@@ -58,6 +58,18 @@
             height: 56.25vw; /* 16:9 aspect ratio */
             max-height: 100vh;
             max-width: 177.78vh; /* 16:9 aspect ratio */
+            cursor: pointer;
+        }
+
+        .animate-item {
+            opacity: 0 !important;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-item.show {
+            opacity: 1 !important;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -90,7 +102,7 @@
 <!-- Explanation Components -->
 <div class="space-y-3">
 <!-- Method -->
-<div class="flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border border-brand-100 transition-transform hover:scale-[1.02]">
+<div class="animate-item flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border border-brand-100 transition-transform hover:scale-[1.02]" data-step="1">
 <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 shrink-0">
 <i class="fas fa-tag"></i>
 </div>
@@ -100,7 +112,7 @@
 </div>
 </div>
 <!-- URL -->
-<div class="flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border border-brand-100 transition-transform hover:scale-[1.02]">
+<div class="animate-item flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border border-brand-100 transition-transform hover:scale-[1.02]" data-step="2">
 <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
 <i class="fas fa-location-arrow"></i>
 </div>
@@ -110,7 +122,7 @@
 </div>
 </div>
 <!-- Headers -->
-<div class="flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border border-brand-100 transition-transform hover:scale-[1.02]">
+<div class="animate-item flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border border-brand-100 transition-transform hover:scale-[1.02]" data-step="3">
 <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600 shrink-0">
 <i class="fas fa-info-circle"></i>
 </div>
@@ -120,7 +132,7 @@
 </div>
 </div>
 <!-- Body -->
-<div class="flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border border-brand-100 transition-transform hover:scale-[1.02]">
+<div class="animate-item flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border border-brand-100 transition-transform hover:scale-[1.02]" data-step="4">
 <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center text-green-600 shrink-0">
 <i class="fas fa-box-open"></i>
 </div>
@@ -132,7 +144,7 @@
 </div>
 </div>
 <!-- Right Side: The Code Visualization -->
-<div class="w-7/12 relative">
+<div class="animate-item w-7/12 relative" data-step="5">
 <!-- Code Block Container -->
 <div class="bg-code-bg rounded-xl shadow-2xl overflow-hidden border border-gray-700 relative">
 <!-- Fake Window Header -->
@@ -215,5 +227,18 @@ Next <i class="fas fa-arrow-right"></i>
 <p>Request Anatomy</p>
 </footer>
 </div>
-</body>
+
+    <script>
+        let currentStep = 0;
+        const maxSteps = 5;
+
+        document.querySelector('.slide-container').addEventListener('click', function(e) {
+            if (e.target.closest('a[href]')) return;
+            if (currentStep < maxSteps) {
+                currentStep++;
+                const items = document.querySelectorAll(`[data-step="${currentStep}"]`);
+                items.forEach(item => item.classList.add('show'));
+            }
+        });
+    </script>
 </html>
