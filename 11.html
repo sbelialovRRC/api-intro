@@ -59,6 +59,18 @@
             height: 56.25vw; /* 16:9 aspect ratio */
             max-height: 100vh;
             max-width: 177.78vh; /* 16:9 aspect ratio */
+            cursor: pointer;
+        }
+
+        .animate-item {
+            opacity: 0 !important;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-item.show {
+            opacity: 1 !important;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -92,7 +104,7 @@
 <!-- Explanation Cards -->
 <div class="space-y-4">
 <!-- Status Code Card -->
-<div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 relative overflow-hidden group hover:border-brand-300 transition-colors">
+<div class="animate-item flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 relative overflow-hidden group hover:border-brand-300 transition-colors" data-step="1">
 <div class="absolute left-0 top-0 w-1 h-full bg-accent"></div>
 <div class="w-10 h-10 rounded-full bg-accent-light flex items-center justify-center text-accent-dark shrink-0 mt-1">
 <i class="fas fa-traffic-light"></i>
@@ -103,7 +115,7 @@
 </div>
 </div>
 <!-- Headers Card -->
-<div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 relative overflow-hidden group hover:border-brand-300 transition-colors">
+<div class="animate-item flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 relative overflow-hidden group hover:border-brand-300 transition-colors" data-step="2">
 <div class="absolute left-0 top-0 w-1 h-full bg-gray-300"></div>
 <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 shrink-0 mt-1">
 <i class="fas fa-tags"></i>
@@ -114,7 +126,7 @@
 </div>
 </div>
 <!-- Body Card -->
-<div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 relative overflow-hidden group hover:border-brand-300 transition-colors">
+<div class="animate-item flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm border border-brand-100 relative overflow-hidden group hover:border-brand-300 transition-colors" data-step="3">
 <div class="absolute left-0 top-0 w-1 h-full bg-brand-500"></div>
 <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 shrink-0 mt-1">
 <i class="fas fa-box-open"></i>
@@ -127,7 +139,7 @@
 </div>
 </div>
 <!-- Right Side: The Response Visualization -->
-<div class="w-7/12 flex flex-col justify-center h-full">
+<div class="animate-item w-7/12 flex flex-col justify-center h-full" data-step="4">
 <!-- Response Window -->
 <div class="bg-code-bg rounded-xl shadow-2xl overflow-hidden text-white font-mono text-sm border border-gray-700 relative flex flex-col h-auto">
 <!-- Window Controls -->
@@ -194,5 +206,18 @@ Next <i class="fas fa-arrow-right"></i>
 <p>Introduction to REST APIs</p>
 </footer>
 </div>
-</body>
+
+    <script>
+        let currentStep = 0;
+        const maxSteps = 4;
+
+        document.querySelector('.slide-container').addEventListener('click', function(e) {
+            if (e.target.closest('a[href]')) return;
+            if (currentStep < maxSteps) {
+                currentStep++;
+                const items = document.querySelectorAll(`[data-step="${currentStep}"]`);
+                items.forEach(item => item.classList.add('show'));
+            }
+        });
+    </script>
 </html>
