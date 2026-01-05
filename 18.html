@@ -50,6 +50,18 @@
             height: 56.25vw; /* 16:9 aspect ratio */
             max-height: 100vh;
             max-width: 177.78vh; /* 16:9 aspect ratio */
+            cursor: pointer;
+        }
+
+        .animate-item {
+            opacity: 0 !important;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-item.show {
+            opacity: 1 !important;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -84,7 +96,7 @@
 <!-- Table Body -->
 <div class="divide-y divide-gray-100">
 <!-- Row 1: REST -->
-<div class="px-8 py-6 grid grid-cols-12 gap-4 items-center hover:bg-blue-50/30 transition-colors">
+<div class="animate-item px-8 py-6 grid grid-cols-12 gap-4 items-center hover:bg-blue-50/30 transition-colors" data-step="1">
 <div class="col-span-2">
 <span class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm border border-blue-200 block text-center w-24">REST</span>
 </div>
@@ -100,7 +112,7 @@
 </div>
 </div>
 <!-- Row 2: GraphQL -->
-<div class="px-8 py-6 grid grid-cols-12 gap-4 items-center hover:bg-pink-50/30 transition-colors">
+<div class="animate-item px-8 py-6 grid grid-cols-12 gap-4 items-center hover:bg-pink-50/30 transition-colors" data-step="2">
 <div class="col-span-2">
 <span class="bg-pink-100 text-pink-700 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm border border-pink-200 block text-center w-24">GraphQL</span>
 </div>
@@ -116,7 +128,7 @@
 </div>
 </div>
 <!-- Row 3: gRPC -->
-<div class="px-8 py-6 grid grid-cols-12 gap-4 items-center hover:bg-teal-50/30 transition-colors">
+<div class="animate-item px-8 py-6 grid grid-cols-12 gap-4 items-center hover:bg-teal-50/30 transition-colors" data-step="3">
 <div class="col-span-2">
 <span class="bg-teal-100 text-teal-700 px-3 py-1.5 rounded-lg font-mono font-bold text-sm shadow-sm border border-teal-200 block text-center w-24">gRPC</span>
 </div>
@@ -135,7 +147,7 @@
 </div>
 </div>
 <!-- Right Column: Context/Sidebar -->
-<div class="w-4/12 flex flex-col justify-center gap-6">
+<div class="animate-item w-4/12 flex flex-col justify-center gap-6" data-step="4">
 <!-- Concept Card -->
 <div class="bg-brand-900 text-white rounded-2xl p-8 shadow-xl relative overflow-hidden">
 <!-- Decorative Circle -->
@@ -186,5 +198,18 @@ Next <i class="fas fa-arrow-right"></i>
 <p>Beyond REST</p>
 </footer>
 </div>
-</body>
+
+    <script>
+        let currentStep = 0;
+        const maxSteps = 4;
+
+        document.querySelector('.slide-container').addEventListener('click', function(e) {
+            if (e.target.closest('a[href]')) return;
+            if (currentStep < maxSteps) {
+                currentStep++;
+                const items = document.querySelectorAll(`[data-step="${currentStep}"]`);
+                items.forEach(item => item.classList.add('show'));
+            }
+        });
+    </script>
 </html>
